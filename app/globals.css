@@ -1,0 +1,203 @@
+/* Tailwind layers and existing styles remain */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Removed Helvetica Neue import, now using Google Fonts from layout.tsx */
+
+:root {
+  --foreground: 245, 245, 245; /* Off-White */
+  --background: 0, 0, 0;
+  --primary: 255, 211, 0; /* Neon Yellow */
+  --secondary: 229, 229, 229; /* Platinum Gray */
+  --accent: 245, 245, 245;
+  --muted: 180, 180, 180;
+  --neon-yellow: 255, 211, 0;
+  --off-white: 245, 245, 245;
+  --platinum-gray: 229, 229, 229;
+  --charcoal-gray: 51, 51, 51;
+}
+
+/* Updated to use luxury Montserrat font for body */
+* {
+  font-family: var(--font-montserrat), sans-serif;
+}
+
+body {
+  color: rgb(var(--off-white));
+  background-color: rgb(var(--background));
+  font-family: var(--font-montserrat), sans-serif;
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+}
+
+/* Updated headings to use royal Cormorant Garamond font */
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  color: rgb(var(--neon-yellow)) !important;
+  font-family: var(--font-cormorant), serif;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  font-size: 1.1em;
+}
+
+/* Body text - Off-White */
+p,
+span,
+li,
+a {
+  color: rgb(var(--off-white));
+}
+
+/* Secondary text - Platinum Gray */
+.text-secondary {
+  color: rgb(var(--platinum-gray));
+}
+
+/* Dark text for light backgrounds */
+.text-dark {
+  color: rgb(var(--charcoal-gray));
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #0a0a0a;
+}
+::-webkit-scrollbar-thumb {
+  background: #333;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #444;
+}
+
+/* Normal cursor - removed custom cursor */
+
+/* Neon Yellow Buttons */
+.golden-button,
+.neon-button {
+  background: transparent;
+  color: rgb(var(--neon-yellow)) !important;
+  border: 2px solid rgb(var(--neon-yellow));
+  transition: all 0.3s ease;
+  font-family: var(--font-montserrat), sans-serif;
+  text-transform: uppercase;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  box-shadow: 0 0 10px rgba(255, 211, 0, 0.2);
+}
+
+.golden-button:hover,
+.neon-button:hover {
+  background: rgb(var(--neon-yellow));
+  color: #000 !important;
+  border-color: rgb(var(--neon-yellow));
+  box-shadow: 0 0 25px rgba(255, 211, 0, 0.5), 0 4px 20px rgba(255, 211, 0, 0.3);
+  transform: translateY(-2px);
+}
+
+.golden-button-outline,
+.neon-button-outline {
+  background: transparent;
+  color: rgb(var(--off-white)) !important;
+  border: 2px solid rgb(var(--off-white));
+  transition: all 0.3s ease;
+  font-family: var(--font-montserrat), sans-serif;
+  text-transform: uppercase;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+}
+
+.golden-button-outline:hover,
+.neon-button-outline:hover {
+  background: rgb(var(--neon-yellow));
+  color: #000 !important;
+  border-color: rgb(var(--neon-yellow));
+  box-shadow: 0 0 25px rgba(255, 211, 0, 0.5), 0 4px 20px rgba(255, 211, 0, 0.3);
+  transform: translateY(-2px);
+}
+
+/* Neon Yellow Links */
+.golden-link,
+.neon-link {
+  position: relative;
+  color: rgb(var(--neon-yellow));
+  transition: all 0.3s ease;
+  font-family: var(--font-montserrat), sans-serif;
+}
+
+.golden-link::after,
+.neon-link::after {
+  content: "";
+  position: absolute;
+  bottom: -2px;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background: rgb(var(--neon-yellow));
+  box-shadow: 0 0 8px rgba(255, 211, 0, 0.6);
+  transition: width 0.3s ease;
+}
+
+.golden-link:hover::after,
+.neon-link:hover::after {
+  width: 100%;
+}
+
+.golden-link:hover,
+.neon-link:hover {
+  text-shadow: 0 0 12px rgba(255, 211, 0, 0.8);
+}
+
+/* Service Card with Neon Yellow accent */
+.service-card {
+  position: relative;
+  transition: all 0.3s ease;
+  background: rgba(0, 0, 0, 0.4);
+}
+
+.service-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 0;
+  background: linear-gradient(180deg, rgba(255, 211, 0, 0.15), transparent);
+  transition: height 0.4s ease;
+  pointer-events: none;
+}
+
+.service-card:hover::before {
+  height: 100%;
+}
+
+.service-card:hover {
+  border-color: rgba(255, 211, 0, 0.6);
+  box-shadow: 0 0 20px rgba(255, 211, 0, 0.3), 0 8px 30px rgba(0, 0, 0, 0.4);
+  transform: translateY(-5px);
+  background: rgba(0, 0, 0, 0.6);
+}
+
+/* Text overlay for better visibility */
+.text-overlay {
+  background: rgba(0, 0, 0, 0.4);
+  backdrop-filter: blur(4px);
+}
+
+/* Neon glow effect for headings */
+.neon-glow {
+  text-shadow: 0 0 10px rgba(255, 211, 0, 0.5), 0 0 20px rgba(255, 211, 0, 0.3), 0 0 30px rgba(255, 211, 0, 0.2);
+}
